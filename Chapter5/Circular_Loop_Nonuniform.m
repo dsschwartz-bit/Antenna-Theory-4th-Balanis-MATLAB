@@ -105,7 +105,7 @@ if imp==1
         for m=2:5
             ac(m)=ka.*(N(m+1,1)+N(m-1,1))/2-m^2/ka.*N(m,1);
         end
-        Z(kk)=1j*pi*eta./ (1./a0+2*sum(1./ac)-psis(kk));
+        Z(kk)=1j*pi*eta./ (1./a0+2*sum(1./ac(1:4))-psis(kk));
     end
     %IMPEDANCE
     figure
@@ -137,7 +137,7 @@ ac(1)=ka.*(N(2,1)+N0)/2-1/ka.*N(1,1);
 for m=2:5
     ac(m)=ka.*(N(m+1,1)+N(m-1,1))/2-m^2/ka.*N(m,1);
 end
-Zc=1j*pi*eta./ (1./a0+2*sum(1./ac)-psis);
+Zc=1j*pi*eta./ (1./a0+2*sum(1./ac(1:4))-psis);
 
 
 %-------------------------------------------------------------------------%
